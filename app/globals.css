@@ -1,26 +1,508 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-michroma);
+  --font-heading: var(--font-michroma);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* SplitText line wrapper: lets chars translate in from below the line box. */
+  .clip-text {
+    overflow: hidden;
+  }
+
+  /* Tailwind's animate-bounce translates a quarter of the element's height
+     on cubic-bezier(0.8,0,1,1) — a hard, near-linear fall that reads as a
+     twitch in the corner of the frame and never stops. This is a 3px drift
+     on a symmetric sine-like curve: still a hint, no longer a distraction. */
+  @keyframes hint-drift {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(3px);
+    }
+  }
+  .animate-hint-drift {
+    animation: hint-drift 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    will-change: transform;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-hint-drift {
+      animation: none;
+    }
+  }
+
+  /* Browser-drawn surfaces ship with defaults that belong to no design
+     system. Theme them from the palette like anything else. */
+  ::selection {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The outer frame stays fixed as the scene moves through it. */
+main {
+  --gutter: clamp(20px, 4.5vw, 96px);
+  --silver: #c8cbd1;
+}
+.frame {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  font-size: 14px;
+}
+.frame header,
+.frame footer,
+.cover-foot {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.frame header {
+  top: max(3.8dvh, env(safe-area-inset-top), 16px);
+}
+.frame button,
+.frame footer span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.frame button {
+  cursor: pointer;
+  pointer-events: auto;
+  min-height: 44px;
+}
+.frame button:hover {
+  color: var(--silver);
+}
+.frame button:first-child {
+  font-size: 16px;
+  letter-spacing: 0.06em;
+}
+.frame i {
+  width: 6px;
+  height: 6px;
+  background: #a6f6cf;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #a6f6cf88;
+}
+.frame footer {
+  bottom: 36px;
+  color: var(--silver);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.knot,
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.knot {
+  width: min(96dvh, 94vw);
+  height: auto;
+  aspect-ratio: 1;
+  margin: auto;
+  max-height: 100%;
+  background: radial-gradient(ellipse, #32343866, transparent 67%);
+}
+.knot canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+.cover h1 {
+  display: flex;
+  line-height: 1.16;
+  font-size: 15.3vw;
+  letter-spacing: -0.055em;
+  padding-right: 0.055em;
+  overflow: hidden;
+  color: #f6f7f9;
+  text-shadow: 0 6px 28px #0008;
+}
+.cover-foot {
+  bottom: max(16dvh, 106px);
+  font-size: clamp(15px, 1.26vw, 22px);
+  line-height: 1.34;
+}
+.cover-foot p span {
+  color: #b6b9c0;
+}
+.gallery {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: max(14dvh, 74px) 0 max(15dvh, 100px);
+}
+.gallery h2,
+.story h2 {
+  font-size: clamp(26px, 4vw, 84px);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3vw;
+  text-align: center;
+}
+.gallery-controls div {
+  display: grid;
+  gap: 3px;
+  min-width: 18rem;
+}
+.gallery-controls strong {
+  font-size: clamp(19px, 1.7vw, 32px);
+  font-weight: 500;
+}
+.gallery-controls span {
+  color: var(--silver);
+  font-size: 14px;
+}
+.gallery-controls button {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.gallery-controls button:hover {
+  background: white;
+  color: black;
+}
+.story {
+  width: 100%;
+  max-width: calc(72rem + 2 * var(--gutter));
+  max-height: calc(100dvh - 190px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px var(--gutter);
+  touch-action: pan-y;
+}
+.story h2 {
+  text-align: left;
+  max-width: none;
+  font-size: clamp(36px, 6.6vw, 125px);
+}
+.story [role="tablist"] {
+  margin-top: 8px;
+}
+.story [role="tabpanel"] p {
+  max-width: 80ch;
+}
+.story input,
+.story textarea {
+  font-size: 16px;
+}
+.story form {
+  text-align: left;
+}
+.story button[type="submit"] {
+  background: #f5f6fa;
+  color: #101114;
+  min-height: 44px;
+}
+.story button[type="submit"]:hover {
+  background: #c8cbd1;
+}
+#contact form :is(input, textarea) {
+  border-radius: 0;
+  border-width: 0 0 1px;
+  background: none;
+  padding-left: 0;
+}
+#contact form :is(input, textarea):focus {
+  border-color: white;
+}
+#contact form textarea {
+  height: 100px;
+}
+#contact .story form {
+  gap: 22px;
+}
+#contact .story form label {
+  gap: 0;
+}
+#contact .story ul:empty {
+  display: none;
+}
+#contact .story p:first-child {
+  font-size: clamp(20px, 2.25vw, 34px);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: white;
+}
+#contact .story div:has(> form) {
+  text-align: left;
+}
+@media (max-width: 760px) {
+  .frame footer {
+    display: none;
+  }
+  .frame button,
+  .frame button:first-child {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .cover h1 {
+    font-size: 15.8vw;
+  }
+  .cover-foot {
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
+    bottom: max(13dvh, 99px);
+  }
+  .cover h1,
+  .knot {
+    transform: translateY(-6dvh);
+  }
+  .knot {
+    width: 100vw;
+  }
+  .gallery {
+    justify-content: center;
+    gap: 16px;
+  }
+  .gallery [data-carousel] {
+    flex: none;
+    height: min(43dvh, 70vw);
+  }
+  .gallery-controls div {
+    min-width: 0;
+    width: 54vw;
+  }
+  .gallery-controls span {
+    font-size: 12px;
+  }
+  .story {
+    max-height: calc(100dvh - 176px);
+    padding-block: 6px;
+  }
+  .story h2 {
+    font-size: 8.5vw;
+  }
+  .story h2 + div > div {
+    margin-top: 22px;
+  }
+  #contact .story form {
+    gap: 14px;
+  }
+}
+@media (max-height: 560px) {
+  .frame header {
+    top: 3px;
+  }
+  .frame footer {
+    display: none;
+  }
+  .cover h1 {
+    font-size: min(13vw, 24dvh);
+    transform: translateY(-5dvh);
+  }
+  .cover-foot {
+    bottom: 84px;
+    flex-direction: row;
+    text-align: left;
+    font-size: 13px;
+  }
+  .gallery {
+    padding: 48px 0 82px;
+    gap: 2px;
+  }
+  .gallery h2 {
+    font-size: 20px;
+  }
+  .gallery [data-carousel] {
+    flex: 1;
+    height: auto;
+  }
+  .story {
+    max-height: calc(100dvh - 148px);
+    margin-bottom: 32px;
+  }
+}
+.cover h1 {
+  text-shadow: 0 3px 18px #000a;
+}
+.story [role="tab"] {
+  min-height: 44px;
+}
+#about .story {
+  background: radial-gradient(ellipse, #0006, transparent 75%);
+}
+#contact .story form input::placeholder,
+#contact .story form textarea::placeholder {
+  color: #999;
+}
+@media (max-width: 760px) {
+  #contact .story form textarea {
+    height: 72px;
+  }
+  #contact .story div:has(> form) {
+    gap: 16px;
+  }
+  #contact .story div:has(> form) > div:first-child {
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping,
+  .animate-hint-drift {
+    animation: none;
+  }
 }

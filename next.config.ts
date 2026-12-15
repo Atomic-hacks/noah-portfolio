@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  webpack(config) {
+    config.module.rules.push({
+      test: /globals\.css$/,
+      enforce: "pre",
+      loader: "@tailwindcss/turbopack",
+    });
+    return config;
+  },
   turbopack: {
     rules: {
       "*.css": {
